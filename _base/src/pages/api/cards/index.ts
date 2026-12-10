@@ -32,9 +32,12 @@ const createCard = async (req: NextApiRequest, res: NextApiResponse) => {
     if (financialProduct == FinancialProduct.EmbeddedFinance) {
       // @end-exclude-from-subapps
       // @if financialProduct==embedded-finance
-      const financialAccounts = await stripe.treasury.financialAccounts.list({
-        stripeAccount: accountId,
-      });
+      const financialAccounts = await stripe.treasury.financialAccounts.list(
+        undefined,
+        {
+          stripeAccount: accountId,
+        },
+      );
 
       return financialAccounts.data[0];
       // @endif
@@ -46,9 +49,13 @@ const createCard = async (req: NextApiRequest, res: NextApiResponse) => {
   // @endif
 
   const { cardholderid, card_type } = req.body;
-  const cardholder = await stripe.issuing.cardholders.retrieve(cardholderid, {
-    stripeAccount: accountId,
-  });
+  const cardholder = await stripe.issuing.cardholders.retrieve(
+    cardholderid,
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
 
   try {
     const billingAddress = cardholder.billing.address;

@@ -19,9 +19,13 @@ const createCard = async (req: NextApiRequest, res: NextApiResponse) => {
   const stripe = stripeClient(platform);
 
   const { cardholderid, card_type } = req.body;
-  const cardholder = await stripe.issuing.cardholders.retrieve(cardholderid, {
-    stripeAccount: accountId,
-  });
+  const cardholder = await stripe.issuing.cardholders.retrieve(
+    cardholderid,
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
 
   try {
     const billingAddress = cardholder.billing.address;

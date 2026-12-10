@@ -51,9 +51,13 @@ const simulateAuthorization = async (
     { stripeAccount: accountId },
   );
 
-  await stripe.testHelpers.issuing.authorizations.capture(authorization.id, {
-    stripeAccount: accountId,
-  });
+  await stripe.testHelpers.issuing.authorizations.capture(
+    authorization.id,
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
 
   return res.status(200).json(apiResponse({ success: true }));
 };

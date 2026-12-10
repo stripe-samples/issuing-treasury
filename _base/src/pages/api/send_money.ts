@@ -91,6 +91,7 @@ const sendMoney = async (req: NextApiRequest, res: NextApiResponse) => {
   if (req.body.transaction_result == TransactionResult.POSTED) {
     await stripe.testHelpers.treasury.outboundPayments.post(
       outboundPayment.id,
+      undefined,
       { stripeAccount: accountId },
     );
   }
@@ -98,6 +99,7 @@ const sendMoney = async (req: NextApiRequest, res: NextApiResponse) => {
   if (req.body.transaction_result == TransactionResult.FAILED) {
     await stripe.testHelpers.treasury.outboundPayments.fail(
       outboundPayment.id,
+      undefined,
       { stripeAccount: accountId },
     );
   }

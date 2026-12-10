@@ -5,7 +5,7 @@ import { getStripeSecretKey } from "./stripe-authentication";
 
 import { ChartData, BalanceChartData } from "src/types/chart-data";
 import { StripeAccount } from "src/utils/account-management-helpers";
-import stripeClient from "src/utils/stripe-loader";
+import stripeClient, { API_VERSION } from "src/utils/stripe-loader";
 
 // @if financialProduct==embedded-finance
 export async function getFinancialAccountTransactions(
@@ -13,9 +13,12 @@ export async function getFinancialAccountTransactions(
 ) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
-  const financialAccounts = await stripe.treasury.financialAccounts.list({
-    stripeAccount: accountId,
-  });
+  const financialAccounts = await stripe.treasury.financialAccounts.list(
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
   const financialAccount = financialAccounts.data[0];
   const fa_transactions = await stripe.treasury.transactions.list(
     {
@@ -34,9 +37,12 @@ export async function getFinancialAccountTransactionsExpanded(
 ) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
-  const financialAccounts = await stripe.treasury.financialAccounts.list({
-    stripeAccount: accountId,
-  });
+  const financialAccounts = await stripe.treasury.financialAccounts.list(
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
   const financialAccount = financialAccounts.data[0];
   const fa_transactions = await stripe.treasury.transactions.list(
     {
@@ -54,9 +60,12 @@ export async function getFinancialAccountTransactionsExpanded(
 export async function getFinancialAccountDetails(stripeAccount: StripeAccount) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
-  const financialAccounts = await stripe.treasury.financialAccounts.list({
-    stripeAccount: accountId,
-  });
+  const financialAccounts = await stripe.treasury.financialAccounts.list(
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
   const financialAccount = financialAccounts.data[0];
   return {
     financialaccount: financialAccount,
@@ -96,9 +105,12 @@ export async function getFinancialAccountTransactionDetails(
 ) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
-  const financialAccounts = await stripe.treasury.financialAccounts.list({
-    stripeAccount: accountId,
-  });
+  const financialAccounts = await stripe.treasury.financialAccounts.list(
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
   const financialAccount = financialAccounts.data[0];
 
   // Calculate the start and end date for the last 7 days
@@ -269,6 +281,7 @@ export async function getAuthorizationDetails(
   const stripe = stripeClient(platform);
   const authorization = await stripe.issuing.authorizations.retrieve(
     authorizationId,
+    undefined,
     { stripeAccount: accountId },
   );
 
@@ -281,7 +294,7 @@ export async function getBalance(stripeAccount: StripeAccount) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
 
-  const balance = await stripe.balance.retrieve({
+  const balance = await stripe.balance.retrieve(undefined, {
     stripeAccount: accountId,
   });
 
@@ -437,6 +450,7 @@ export async function createFundingInstructions(
       method: "POST",
       headers: {
         "Stripe-Account": accountId,
+        "Stripe-Version": API_VERSION,
         "content-type": "application/x-www-form-urlencoded",
         Authorization: "Bearer " + getStripeSecretKey(platform),
       },

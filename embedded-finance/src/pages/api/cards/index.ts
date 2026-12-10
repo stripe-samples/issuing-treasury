@@ -19,17 +19,24 @@ const createCard = async (req: NextApiRequest, res: NextApiResponse) => {
   const stripe = stripeClient(platform);
 
   const financialAccount = await (async () => {
-    const financialAccounts = await stripe.treasury.financialAccounts.list({
-      stripeAccount: accountId,
-    });
+    const financialAccounts = await stripe.treasury.financialAccounts.list(
+      undefined,
+      {
+        stripeAccount: accountId,
+      },
+    );
 
     return financialAccounts.data[0];
   })();
 
   const { cardholderid, card_type } = req.body;
-  const cardholder = await stripe.issuing.cardholders.retrieve(cardholderid, {
-    stripeAccount: accountId,
-  });
+  const cardholder = await stripe.issuing.cardholders.retrieve(
+    cardholderid,
+    undefined,
+    {
+      stripeAccount: accountId,
+    },
+  );
 
   try {
     const billingAddress = cardholder.billing.address;
