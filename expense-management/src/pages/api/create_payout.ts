@@ -17,7 +17,7 @@ const createPayout = async (req: NextApiRequest, res: NextApiResponse) => {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
 
-  const balance = await stripe.balance.retrieve({
+  const balance = await stripe.balance.retrieve(undefined, {
     stripeAccount: accountId,
   });
   const availableBalance = balance.available[0].amount;

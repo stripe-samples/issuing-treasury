@@ -34,7 +34,7 @@ const createCardKey = async (req: NextApiRequest, res: NextApiResponse) => {
     );
   }
 
-  const apiVersion = "2022-08-01";
+  const apiVersion = "2026-11-18.endive";
   const stripe = stripeClient(platform);
   const ephemeralKey = await stripe.ephemeralKeys.create(
     {

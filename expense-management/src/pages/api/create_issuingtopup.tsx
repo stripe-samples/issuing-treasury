@@ -4,6 +4,7 @@ import { apiResponse } from "src/types/api-response";
 import { handlerMapping } from "src/utils/api-helpers";
 import { getSessionForServerSide } from "src/utils/session-helpers";
 import { getStripeSecretKey } from "src/utils/stripe-authentication";
+import { API_VERSION } from "src/utils/stripe-loader";
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) =>
   handlerMapping(req, res, {
@@ -28,6 +29,7 @@ const simulateIssuingBalanceFunding = async (
     method: "POST",
     headers: {
       "Stripe-Account": accountId,
+      "Stripe-Version": API_VERSION,
       "content-type": "application/x-www-form-urlencoded",
       Authorization: "Bearer " + getStripeSecretKey(platform),
     },

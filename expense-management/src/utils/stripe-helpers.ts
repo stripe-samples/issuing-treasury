@@ -5,7 +5,7 @@ import { getStripeSecretKey } from "./stripe-authentication";
 
 import { BalanceChartData } from "src/types/chart-data";
 import { StripeAccount } from "src/utils/account-management-helpers";
-import stripeClient from "src/utils/stripe-loader";
+import stripeClient, { API_VERSION } from "src/utils/stripe-loader";
 
 type FundsFlowByDate = {
   date: string;
@@ -109,6 +109,7 @@ export async function getAuthorizationDetails(
   const stripe = stripeClient(platform);
   const authorization = await stripe.issuing.authorizations.retrieve(
     authorizationId,
+    undefined,
     { stripeAccount: accountId },
   );
 
@@ -121,7 +122,7 @@ export async function getBalance(stripeAccount: StripeAccount) {
   const { accountId, platform } = stripeAccount;
   const stripe = stripeClient(platform);
 
-  const balance = await stripe.balance.retrieve({
+  const balance = await stripe.balance.retrieve(undefined, {
     stripeAccount: accountId,
   });
 
@@ -275,6 +276,7 @@ export async function createFundingInstructions(
       method: "POST",
       headers: {
         "Stripe-Account": accountId,
+        "Stripe-Version": API_VERSION,
         "content-type": "application/x-www-form-urlencoded",
         Authorization: "Bearer " + getStripeSecretKey(platform),
       },

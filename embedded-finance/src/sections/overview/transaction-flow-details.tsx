@@ -6,7 +6,7 @@ type FlowDetailsWithRegulatoryReceiptUrl<T extends string> = T extends
   | "other"
   | "issuing_authorization"
   ? never
-  : T;
+  : Extract<T, keyof Stripe.Treasury.Transaction.FlowDetails>;
 
 const TransactionFlowDetails = ({
   transaction,

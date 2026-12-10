@@ -1,9 +1,9 @@
-import { Stripe } from "stripe";
+import Stripe from "stripe";
 
 import { PlatformStripeAccount } from "src/utils/account-management-helpers";
 import { getStripeSecretKey } from "src/utils/stripe-authentication";
 
-const API_VERSION = "2023-10-16";
+export const API_VERSION = "2026-11-18.endive";
 const APP_INFO_NAME = "Stripe Issuing & Treasury Starter Application";
 
 const stripeClient = (platform: PlatformStripeAccount) => {

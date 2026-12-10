@@ -27,7 +27,7 @@ export const getServerSideProps = async (
   const hasExternalAccount =
     responseAccount.external_accounts?.data[0] != undefined;
 
-  const responseBalance = await stripe.balance.retrieve({
+  const responseBalance = await stripe.balance.retrieve(undefined, {
     stripeAccount: accountId,
   });
 
